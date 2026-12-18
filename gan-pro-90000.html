@@ -134,6 +134,8 @@ footer{padding:0 0 32px;text-align:center;color:var(--muted);font-size:.85rem}
 .msg.ok{display:block;background:#e6f6ea;color:#14532d}
 .msg.err{display:block;background:#fde8e8;color:#7f1d1d}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .msg.ok{background:#12301b;color:#b7ebc6}:root:not([data-theme="light"]) .msg.err{background:#3b1717;color:#fbc5c5}}
+.notice{margin:0;border:1px solid var(--accent);border-radius:12px;padding:12px 14px;font-size:.92rem;line-height:1.45}
+.notice a{color:var(--accent);font-weight:800}
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -259,6 +261,7 @@ src="https://www.facebook.com/tr?id=1796851648058418&ev=PageView&noscript=1"
       <label>Telegram отримувача<input name="tg" required placeholder="@нік або посилання" maxlength="100"></label>
       <label>Коментар <small>(необов'язково)</small><textarea name="comment" maxlength="500"></textarea></label>
       <div class="hp" aria-hidden="true"><label>Не заповнюйте<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <p class="notice"><b>Перевіряйте посилку у відділенні.</b> У разі пошкодження чи пересорту відмовтеся від отримання там же, складіть акт і надішліть нам фото або відео в <a href="https://t.me/SherlockSTT_Manager" target="_blank" rel="noopener">Telegram</a>.</p>
       <button class="btn" type="submit" id="orderBtn">Підтвердити замовлення</button>
       <p class="msg" id="orderMsg" role="status" aria-live="polite"></p>
       <p class="note">Доставка Новою поштою, оплата при отриманні (накладний платіж). Надсилаючи форму, ви погоджуєтеся, що ці дані використовуються лише для обробки замовлення.</p>
