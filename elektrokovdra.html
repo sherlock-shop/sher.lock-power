@@ -147,6 +147,12 @@ footer{padding:0 0 32px;text-align:center;color:var(--muted);font-size:.85rem}
 .form .opts input{width:20px;min-height:0;height:20px;padding:0;accent-color:var(--accent)}
 .notice{margin:0;border:1px solid var(--accent);border-radius:12px;padding:12px 14px;font-size:.92rem;line-height:1.45}
 .notice a{color:var(--accent);font-weight:800}
+.two{margin:14px 0 0;padding:10px 14px;border:2px dashed var(--accent);border-radius:12px;font-weight:800;line-height:1.35}
+.two small{display:block;font-weight:600;color:var(--muted)}
+.two-card{margin:18px 0 0;border:2px solid var(--accent);border-radius:16px;padding:16px;text-align:center}
+.two-card b{display:block;font-family:Unbounded,sans-serif;font-size:1.15rem;margin:4px 0}
+.two-card span{color:var(--muted);font-size:.95rem}
+.form fieldset[hidden]{display:none}
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -195,6 +201,7 @@ src="https://www.facebook.com/tr?id=1796851648058418&ev=PageView&noscript=1"
       <p class="tag">Додаткове тепло вдома, на дачі чи в офісі без прогрівання приміщення!</p>
       <div class="promo"><span class="old">1499 грн</span><span class="badge">Акція −33%</span></div>
       <div class="price">999 <small>грн</small></div>
+      <p class="two">🎁 Акція: беріть 2 електроковдри за 1759 грн<small>замість 1998 грн, економія 239 грн</small></p>
       <div class="vars" role="radiogroup" aria-label="Розцвітка"><p>Розцвітка:</p><div class="row"><button type="button" role="radio" class="on" aria-checked="true" data-v="Смужка" data-i="0">Смужка</button><button type="button" role="radio" aria-checked="false" data-v="Вишні" data-i="2">Вишні</button><button type="button" role="radio" aria-checked="false" data-v="Клітинка" data-i="1">Клітинка</button></div></div>
       <a class="btn" href="#order">Замовити</a>
     </div>
@@ -255,6 +262,7 @@ src="https://www.facebook.com/tr?id=1796851648058418&ev=PageView&noscript=1"
     <div class="offer">
       <div class="promo"><span class="old">1499 грн</span><span class="badge">Знижка −33%</span></div>
       <div class="price">999 <small>грн</small></div>
+      <div class="two-card"><span>Акція «2 в одному замовленні»</span><b>2 електроковдри — 1759 грн</b><span>замість 1998 грн, економія 239 грн</span></div>
       <div class="timer">⏳ До кінця акції: <b data-timer>14 дн 00:00:00</b></div>
       <a class="btn" href="#order">Замовити</a>
     </div>
@@ -266,7 +274,9 @@ src="https://www.facebook.com/tr?id=1796851648058418&ev=PageView&noscript=1"
     <h2>Оформити замовлення</h2>
     <p class="sub">Заповніть форму, і ми зв'яжемося з вами в Telegram</p>
     <form class="form" id="orderForm" novalidate>
+      <fieldset><legend>Кількість</legend><div class="opts"><label><input type="radio" name="qty" value="1" checked>1 шт — 999 грн</label><label><input type="radio" name="qty" value="2">2 шт — 1759 грн (акція)</label></div></fieldset>
       <fieldset><legend>Розцвітка</legend><div class="opts"><label><input type="radio" name="variant" value="Смужка" checked>Смужка</label><label><input type="radio" name="variant" value="Вишні">Вишні</label><label><input type="radio" name="variant" value="Клітинка">Клітинка</label></div></fieldset>
+      <fieldset id="variant2" hidden><legend>Розцвітка другої електроковдри</legend><div class="opts"><label><input type="radio" name="variant2" value="Смужка">Смужка</label><label><input type="radio" name="variant2" value="Вишні" checked>Вишні</label><label><input type="radio" name="variant2" value="Клітинка">Клітинка</label></div></fieldset>
       <label>Прізвище, ім'я та по батькові<input name="fullName" required autocomplete="name" maxlength="150"></label>
       <label>Номер телефону<input name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="+380…" maxlength="20"></label>
       <label>Місто<input name="city" required autocomplete="address-level2" maxlength="100"></label>
@@ -334,6 +344,7 @@ document.querySelectorAll('.th').forEach(function(x){x.classList.remove('on')});
 var t=document.getElementById('toast'),m=document.getElementById('tmsg'),timer;
 var list=[
 {at:.12,txt:'Акція: знижка 33%. Ціна 999 грн замість 1499 грн.'},
+{at:.25,txt:'Акція: 2 електроковдри за 1759 грн.'},
 {at:.38,txt:'Оплата при отриманні (накладний платіж).'},
 {at:.62,txt:'Доставка Новою поштою по всій Україні.'},
 {at:.85,txt:'Готові замовити? Заповніть коротку форму.'}
@@ -383,7 +394,8 @@ f.addEventListener('submit',function(e){
  var url=window.ORDER_URL||'';
  if(url.indexOf('https://script.google.com/')!==0){show('err','Форма ще не налаштована. Напишіть нам у Telegram.');return;}
  var h1=document.querySelector('h1'),pr=document.querySelector('.offer .price');
- var data={product:(h1?h1.textContent.trim():'')+' — розцвітка: '+(fd.get('variant')||''),price:pr?pr.textContent.replace(/\s+/g,' ').trim():'',page:location.href,
+ var two=fd.get('qty')==='2';var base=(h1?h1.textContent.trim():'');var prodName=two?base+' — 2 шт (акція) — розцвітка 1: '+(fd.get('variant')||'')+', розцвітка 2: '+(fd.get('variant2')||''):base+' — розцвітка: '+(fd.get('variant')||'');var prodPrice=two?'1759 грн (за 2 шт)':'999 грн';
+ var data={product:prodName,price:prodPrice,page:location.href,
   fullName:fd.get('fullName'),phone:fd.get('phone'),city:fd.get('city'),point:fd.get('point'),tg:fd.get('tg'),comment:fd.get('comment'),website:''};
  btn.disabled=true;btn.textContent='Надсилаємо…';msg.className='msg';
  fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)})
@@ -412,6 +424,13 @@ function set(v){
 }
 chips.forEach(function(c){c.addEventListener('click',function(){set(c.dataset.v);});});
 radios.forEach(function(r){r.addEventListener('change',function(){set(r.value);});});
+})();
+</script>
+<script>
+(function(){
+var q=Array.prototype.slice.call(document.querySelectorAll('input[name="qty"]')),v2=document.getElementById('variant2'),lg=document.querySelector('#orderForm fieldset legend');
+function upd(){var two=q.some(function(r){return r.checked&&r.value==='2';});if(v2)v2.hidden=!two;}
+q.forEach(function(r){r.addEventListener('change',upd);});
 })();
 </script>
 </body>

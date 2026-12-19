@@ -136,6 +136,11 @@ footer{padding:0 0 32px;text-align:center;color:var(--muted);font-size:.85rem}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .msg.ok{background:#12301b;color:#b7ebc6}:root:not([data-theme="light"]) .msg.err{background:#3b1717;color:#fbc5c5}}
 .notice{margin:0;border:1px solid var(--accent);border-radius:12px;padding:12px 14px;font-size:.92rem;line-height:1.45}
 .notice a{color:var(--accent);font-weight:800}
+.two{margin:14px 0 0;padding:10px 14px;border:2px dashed var(--accent);border-radius:12px;font-weight:800;line-height:1.35}
+.two small{display:block;font-weight:600;color:var(--muted)}
+.two-card{margin:18px 0 0;border:2px solid var(--accent);border-radius:16px;padding:16px;text-align:center}
+.two-card b{display:block;font-family:Unbounded,sans-serif;font-size:1.15rem;margin:4px 0}
+.two-card span{color:var(--muted);font-size:.95rem}
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -184,6 +189,7 @@ src="https://www.facebook.com/tr?id=1796851648058418&ev=PageView&noscript=1"
       <p class="tag">Для дому, офісу, подорожей і відключень електроенергії!</p>
       <div class="promo"><span class="old">2499 грн</span><span class="badge">Акція −24%</span></div>
       <div class="price">1899 <small>грн</small></div>
+      <p class="two">🎁 Акція: беріть 2 повербанки за 3199 грн<small>замість 3798 грн, економія 599 грн</small></p>
       <a class="btn" href="#order">Замовити</a>
     </div>
   </div>
@@ -243,6 +249,7 @@ src="https://www.facebook.com/tr?id=1796851648058418&ev=PageView&noscript=1"
     <div class="offer">
       <div class="promo"><span class="old">2499 грн</span><span class="badge">Знижка −24%</span></div>
       <div class="price">1899 <small>грн</small></div>
+      <div class="two-card"><span>Акція «2 в одному замовленні»</span><b>2 повербанки — 3199 грн</b><span>замість 3798 грн, економія 599 грн</span></div>
       <div class="timer">⏳ До кінця акції: <b data-timer>18 дн 00:00:00</b></div>
       <a class="btn" href="#order">Замовити</a>
     </div>
@@ -254,6 +261,7 @@ src="https://www.facebook.com/tr?id=1796851648058418&ev=PageView&noscript=1"
     <h2>Оформити замовлення</h2>
     <p class="sub">Заповніть форму, і ми зв'яжемося з вами в Telegram</p>
     <form class="form" id="orderForm" novalidate>
+      <fieldset><legend>Кількість</legend><div class="opts"><label><input type="radio" name="qty" value="1" checked>1 шт — 1899 грн</label><label><input type="radio" name="qty" value="2">2 шт — 3199 грн (акція)</label></div></fieldset>
       <label>Прізвище, ім'я та по батькові<input name="fullName" required autocomplete="name" maxlength="150"></label>
       <label>Номер телефону<input name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="+380…" maxlength="20"></label>
       <label>Місто<input name="city" required autocomplete="address-level2" maxlength="100"></label>
@@ -327,6 +335,7 @@ document.querySelectorAll('.th').forEach(function(x){x.classList.remove('on')});
 var t=document.getElementById('toast'),m=document.getElementById('tmsg'),timer;
 var list=[
 {at:.12,txt:'Акція: знижка 24%. Ціна 1899 грн замість 2499 грн.'},
+{at:.25,txt:'Акція: 2 повербанки за 3199 грн.'},
 {at:.38,txt:'Оплата при отриманні (накладний платіж).'},
 {at:.62,txt:'Доставка Новою поштою по всій Україні.'},
 {at:.85,txt:'Готові замовити? Заповніть коротку форму.'}
@@ -376,7 +385,8 @@ f.addEventListener('submit',function(e){
  var url=window.ORDER_URL||'';
  if(url.indexOf('https://script.google.com/')!==0){show('err','Форма ще не налаштована. Напишіть нам у Telegram.');return;}
  var h1=document.querySelector('h1'),pr=document.querySelector('.offer .price');
- var data={product:h1?h1.textContent.trim():'',price:pr?pr.textContent.replace(/\s+/g,' ').trim():'',page:location.href,
+ var two=fd.get('qty')==='2';var base=(h1?h1.textContent.trim():'');var prodName=two?base+' — 2 шт (акція)':base;var prodPrice=two?'3199 грн (за 2 шт)':'1899 грн';
+ var data={product:prodName,price:prodPrice,page:location.href,
   fullName:fd.get('fullName'),phone:fd.get('phone'),city:fd.get('city'),point:fd.get('point'),tg:fd.get('tg'),comment:fd.get('comment'),website:''};
  btn.disabled=true;btn.textContent='Надсилаємо…';msg.className='msg';
  fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)})
