@@ -141,6 +141,17 @@ footer{padding:0 0 32px;text-align:center;color:var(--muted);font-size:.85rem}
 .two-card{margin:18px 0 0;border:2px solid var(--accent);border-radius:16px;padding:16px;text-align:center}
 .two-card b{display:block;font-family:Unbounded,sans-serif;font-size:1.15rem;margin:4px 0}
 .two-card span{color:var(--muted);font-size:.95rem}
+.form fieldset{border:0;padding:0;margin:0;display:grid;gap:8px;min-width:0}
+.form legend{font-weight:700;font-size:.95rem;padding:0;margin-bottom:8px}
+.form .opts{display:flex;gap:8px;flex-wrap:wrap}
+.form .opts label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:0 14px;min-height:48px;cursor:pointer}
+.form .opts input{width:20px;min-height:0;height:20px;padding:0;accent-color:var(--accent);flex:none}
+.form .opts input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.form fieldset[hidden]{display:none}
+.ret{display:flex;gap:16px;align-items:center;margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px}
+.ret .ic{flex:none;width:48px;height:48px;border-radius:50%;background:rgba(255,106,0,.14);color:var(--accent);display:grid;place-items:center}
+.ret b{display:block;font-size:1.05rem;margin-bottom:2px}
+.ret span{color:var(--muted)}
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -272,7 +283,7 @@ src="https://www.facebook.com/tr?id=1796851648058418&ev=PageView&noscript=1"
       <p class="notice"><b>Перевіряйте посилку у відділенні.</b> У разі пошкодження чи пересорту відмовтеся від отримання там же, складіть акт і надішліть нам фото або відео в <a href="https://t.me/SherlockSTT_Manager" target="_blank" rel="noopener">Telegram</a>.</p>
       <button class="btn" type="submit" id="orderBtn">Підтвердити замовлення</button>
       <p class="msg" id="orderMsg" role="status" aria-live="polite"></p>
-      <p class="note">Доставка Новою поштою, оплата при отриманні (накладний платіж). Доставку оплачує замовник. Надсилаючи форму, ви погоджуєтеся, що ці дані використовуються лише для обробки замовлення.</p>
+      <p class="note">Доставка Новою поштою, оплата при отриманні (накладний платіж). Доставку оплачує отримувач. Надсилаючи форму, ви погоджуєтеся, що ці дані використовуються лише для обробки замовлення.</p>
     </form>
     <p class="q">Або напишіть нам: <a href="https://t.me/SherlockSTT_Manager" target="_blank" rel="noopener">Telegram</a></p>
   </div>
@@ -291,8 +302,9 @@ src="https://www.facebook.com/tr?id=1796851648058418&ev=PageView&noscript=1"
     <div class="card">
       <h3>Нова пошта</h3>
       <p>Відправлення по всій Україні. Оплата при отриманні (накладний платіж).</p>
-      <p style="margin-top:10px"><b>Доставку оплачує той, хто замовляє</b>, за тарифами Нової пошти.</p>
+      <p style="margin-top:10px"><b>Доставку оплачує отримувач</b> за тарифами Нової пошти.</p>
     </div>
+    <div class="ret"><div class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></div><div><b>Повернення 14 днів</b><span>Брак — доставка за наш рахунок</span></div></div>
     <p class="q">Є питання? <a href="https://t.me/SherlockSTT_Manager" target="_blank" rel="noopener">Написати менеджеру в Telegram</a></p>
   </div>
 </section>
@@ -307,7 +319,8 @@ src="https://www.facebook.com/tr?id=1796851648058418&ev=PageView&noscript=1"
     <details><summary>Які є захисти?</summary><p>Від перегрівання, перенапруги, короткого замикання та надмірного заряджання.</p></details>
     <details><summary>Які розміри повербанка?</summary><p>143 × 68 × 16 мм.</p></details>
     <details><summary>Що в комплекті?</summary><p>Повербанк XO PB312, 1 шт.</p></details>
-    <details><summary>Хто оплачує доставку?</summary><p>Доставку оплачує той, хто замовляє, за тарифами Нової пошти.</p></details>
+    <details><summary>Чи можна повернути товар?</summary><p>Так, повернення діє 14 днів. Якщо товар із браком, доставка за наш рахунок.</p></details>
+    <details><summary>Хто оплачує доставку?</summary><p>Доставку оплачує отримувач за тарифами Нової пошти.</p></details>
     <details><summary>Чи можна оплатити при отриманні?</summary><p>Так, Новою поштою доступна оплата при отриманні (накладний платіж).</p></details>
   </div>
 </section>
