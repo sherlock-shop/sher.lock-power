@@ -259,7 +259,6 @@ src="https://www.facebook.com/tr?id=1796851648058418&ev=PageView&noscript=1"
       <label>Номер телефону<input name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="+380…" maxlength="20"></label>
       <label>Місто<input name="city" required autocomplete="address-level2" maxlength="100"></label>
       <label>Номер відділення або поштомату Нової пошти<input name="point" required placeholder="Наприклад: відділення №12" maxlength="100"></label>
-      <label>Telegram отримувача<input name="tg" required placeholder="@нік або посилання" maxlength="100"></label>
       <label>Коментар <small>(необов'язково)</small><textarea name="comment" maxlength="500"></textarea></label>
       <div class="hp" aria-hidden="true"><label>Не заповнюйте<input name="website" tabindex="-1" autocomplete="off"></label></div>
       <p class="notice"><b>Перевіряйте посилку у відділенні.</b> У разі пошкодження чи пересорту відмовтеся від отримання там же, складіть акт і надішліть нам фото або відео в <a href="https://t.me/SherlockSTT_Manager" target="_blank" rel="noopener">Telegram</a>.</p>
@@ -388,7 +387,7 @@ f.addEventListener('submit',function(e){
  var h1=document.querySelector('h1'),pr=document.querySelector('.offer .price');
  var two=fd.get('qty')==='2';var base=(h1?h1.textContent.trim():'');var prodName=two?base+' — 2 шт (акція)':base;var prodPrice=two?'3699 грн (за 2 шт)':'2199 грн';
  var data={product:prodName,price:prodPrice,page:location.href,
-  fullName:fd.get('fullName'),phone:fd.get('phone'),city:fd.get('city'),point:fd.get('point'),tg:fd.get('tg'),comment:fd.get('comment'),website:''};
+  fullName:fd.get('fullName'),phone:fd.get('phone'),city:fd.get('city'),point:fd.get('point'),tg:'—',comment:fd.get('comment'),website:''};
  btn.disabled=true;btn.textContent='Надсилаємо…';msg.className='msg';
  fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)})
  .then(function(r){return r.json();})
