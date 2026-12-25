@@ -434,7 +434,7 @@ f.addEventListener('submit',function(e){
  var two=fd.get('qty')==='2';var base=(h1?h1.textContent.trim():'');var prodName=two?base+' — 2 шт (акція)':base;var prodPrice=two?'3199 грн (за 2 шт)':'1899 грн';
  var nocall=!!fd.get('nocall');var fullName=[fd.get('lastName'),fd.get('firstName'),fd.get('middleName')].filter(function(x){return x&&String(x).trim();}).join(' ');
  var data={product:prodName,price:prodPrice,page:location.href,
-  fullName:fullName,phone:fd.get('phone'),city:fd.get('city')||'—',point:fd.get('point')||'—',tg:'—',comment:(nocall?'[БЕЗ ДЗВІНКА] ':'[ПОТРІБЕН ДЗВІНОК] ')+(fd.get('comment')||''),website:''};
+  fullName:fullName,phone:fd.get('phone'),city:fd.get('city')||'—',point:fd.get('point')||'—',tg:'—',comment:fd.get('comment')||'',website:''};
  btn.disabled=true;btn.textContent='Надсилаємо…';msg.className='msg';
  fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)})
  .then(function(r){return r.json();})
